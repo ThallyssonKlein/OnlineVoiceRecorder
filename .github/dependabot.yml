@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Must match the Node.js major used in CI; bump both together by hand.
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
     groups:
       # These must move together: a version mismatch breaks every test that renders.
       react:
