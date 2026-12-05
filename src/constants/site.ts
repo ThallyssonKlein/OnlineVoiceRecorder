@@ -1,4 +1,5 @@
-export const SITE_ORIGIN = 'https://online-voice-recorder.app'
+export const SITE_DOMAIN = 'online-voice-recorder.app'
+export const SITE_ORIGIN = `https://${SITE_DOMAIN}`
 export const SITE_URL = `${SITE_ORIGIN}/`
 export const SITE_NAME = 'Online Voice Recorder'
 export const SITE_TITLE = `${SITE_NAME} - Record Audio and Download MP3`

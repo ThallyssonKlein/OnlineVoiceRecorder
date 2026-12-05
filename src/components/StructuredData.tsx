@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@constants/site'
+import { SITE_DESCRIPTION, SITE_DOMAIN, SITE_NAME, SITE_URL } from '@constants/site'
 
 const WEB_APPLICATION_SCHEMA = {
   '@context': 'https://schema.org',
@@ -13,9 +13,27 @@ const WEB_APPLICATION_SCHEMA = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 }
 
-// Escaping "<" keeps a string value from closing the script tag early.
-const SERIALIZED_SCHEMA = JSON.stringify(WEB_APPLICATION_SCHEMA).replace(/</g, '\\u003c')
+// Search engines read this to pick the site name; the domain tells it apart from sites with the same name.
+const WEBSITE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: SITE_DOMAIN,
+  url: SITE_URL,
+}
 
 export function StructuredData() {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SERIALIZED_SCHEMA }} />
+  return (
+    <>
+      <JsonLdScript schema={WEB_APPLICATION_SCHEMA} />
+      <JsonLdScript schema={WEBSITE_SCHEMA} />
+    </>
+  )
+}
+
+function JsonLdScript({ schema }: { schema: object }) {
+  // Escaping "<" keeps a string value from closing the script tag early.
+  const serializedSchema = JSON.stringify(schema).replace(/</g, '\\u003c')
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializedSchema }} />
 }

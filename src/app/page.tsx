@@ -13,8 +13,9 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
+  // Anchored to the top: centering would move the recorder when the consent banner loads below.
   return (
-    <main className="flex-1 flex flex-col items-center justify-center gap-10 bg-white px-6 py-8">
+    <main className="flex-1 flex flex-col items-center gap-10 bg-white px-6 py-8">
       <PageIntro />
       <VoiceRecorder />
       <HowItWorks />

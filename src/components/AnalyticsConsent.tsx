@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { ConsentBanner } from '@components/ConsentBanner'
 import { PrivacyLink } from '@components/PrivacyLink'
@@ -13,7 +14,14 @@ export function AnalyticsConsent() {
   const [isReopened, setIsReopened] = useState(false)
   const [hasJustChosen, setHasJustChosen] = useState(false)
 
-  if (status === 'loading') return null
+  // Part of the static HTML, so crawlers and visitors without JavaScript can reach the notice.
+  if (status === 'loading') {
+    return (
+      <ConsentFooter>
+        <PrivacyLink />
+      </ConsentFooter>
+    )
+  }
 
   const handleChoose = (consent: AnalyticsConsentChoice) => {
     chooseConsent(consent)
@@ -29,7 +37,7 @@ export function AnalyticsConsent() {
       {isBannerOpen ? (
         <ConsentBanner shouldFocus={isReopened} onChoose={handleChoose} />
       ) : (
-        <footer className="flex flex-wrap justify-center gap-2 pb-3">
+        <ConsentFooter>
           <button
             type="button"
             autoFocus={hasJustChosen}
@@ -39,8 +47,12 @@ export function AnalyticsConsent() {
             Cookie settings
           </button>
           <PrivacyLink />
-        </footer>
+        </ConsentFooter>
       )}
     </>
   )
+}
+
+function ConsentFooter({ children }: { children: ReactNode }) {
+  return <footer className="flex flex-wrap justify-center gap-2 pb-3">{children}</footer>
 }

@@ -13,12 +13,15 @@ describe('AnalyticsConsent', () => {
     jest.resetAllMocks()
   })
 
-  it('should render nothing before the stored choice is known', () => {
+  it('should offer only the privacy notice link before the stored choice is known', () => {
     jest.mocked(useAnalyticsConsent).mockReturnValue({ status: 'loading', chooseConsent: jest.fn() })
 
-    const { container } = render(<AnalyticsConsent />)
+    render(<AnalyticsConsent />)
 
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.getByRole('link', { name: /Privacy notice/ })).toHaveAttribute('href', '/privacy')
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('google-analytics')).not.toBeInTheDocument()
   })
 
   it('should ask for consent without loading analytics when undecided', () => {

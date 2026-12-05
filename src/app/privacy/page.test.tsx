@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
-import PrivacyPage from './page'
+import PrivacyPage, { metadata } from './page'
 
 describe('PrivacyPage', () => {
   it.each([
@@ -15,6 +15,20 @@ describe('PrivacyPage', () => {
     expect(contactLink).toHaveAttribute('href', 'mailto:thallyssonklein@gmail.com')
     expect(notice.getByText(eventRetention)).toBeInTheDocument()
     expect(notice.getByText(userRetention)).toBeInTheDocument()
+  })
+
+  it('should declare its own canonical URL and description for search results and link previews', () => {
+    const description = metadata.description
+
+    expect(description).toMatch(/^Privacy notice/)
+    expect(metadata.alternates?.canonical).toBe('/privacy')
+    expect(metadata.openGraph).toMatchObject({
+      type: 'website',
+      url: '/privacy',
+      description,
+      images: [expect.objectContaining({ url: '/opengraph-image.png' })],
+    })
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image', description })
   })
 
   it('should link to each language and back to the recorder', () => {

@@ -1,14 +1,18 @@
 import { render } from '@testing-library/react'
 import { StructuredData } from './StructuredData'
 
+function renderSchemas(): unknown[] {
+  const { container } = render(<StructuredData />)
+  const scripts = [...container.querySelectorAll('script[type="application/ld+json"]')]
+
+  return scripts.map(script => JSON.parse(script.textContent ?? ''))
+}
+
 describe('StructuredData', () => {
   it('should describe the site as a free web application without invented ratings', () => {
-    const { container } = render(<StructuredData />)
+    const [application] = renderSchemas()
 
-    const script = container.querySelector('script[type="application/ld+json"]')
-    const data: unknown = JSON.parse(script?.textContent ?? '')
-
-    expect(data).toMatchObject({
+    expect(application).toMatchObject({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'Online Voice Recorder',
@@ -16,6 +20,18 @@ describe('StructuredData', () => {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0' },
     })
-    expect(data).not.toHaveProperty('aggregateRating')
+    expect(application).not.toHaveProperty('aggregateRating')
+  })
+
+  it('should name the website and give its domain as the alternate name', () => {
+    const [, website] = renderSchemas()
+
+    expect(website).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Online Voice Recorder',
+      alternateName: 'online-voice-recorder.app',
+      url: 'https://online-voice-recorder.app/',
+    })
   })
 })
