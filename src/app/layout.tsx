@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ErrorBoundary } from "@components/ErrorBoundary";
 import { AnalyticsConsent } from "@components/AnalyticsConsent";
+import { SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE } from "@constants/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Online Voice Recorder",
-  description: "Record your voice online and download it as MP3",
+  metadataBase: new URL(SITE_ORIGIN),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
