@@ -22,6 +22,12 @@ describe('RecordingPlayer', () => {
     expect(screen.getByTestId('recording-audio')).toHaveAttribute('src', 'blob:recording')
   })
 
+  it('should take focus on the download button so a repeated Enter cannot destroy the recording', () => {
+    renderPlayer()
+
+    expect(screen.getByRole('button', { name: /download mp3/i })).toHaveFocus()
+  })
+
   it('should request a download when the button is clicked', async () => {
     const user = userEvent.setup()
     const { onDownload } = renderPlayer()

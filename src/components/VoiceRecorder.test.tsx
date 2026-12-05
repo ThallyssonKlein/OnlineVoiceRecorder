@@ -1,28 +1,27 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useVoiceRecorder } from 'react-voice-recorder-kit'
-import type { RecorderState, UseVoiceRecorderReturn } from 'react-voice-recorder-kit'
+import { useVoiceRecorder } from '@hooks/useVoiceRecorder'
 import { VoiceRecorder } from './VoiceRecorder'
 
-jest.mock('react-voice-recorder-kit', () => ({ useVoiceRecorder: jest.fn() }))
+jest.mock('@hooks/useVoiceRecorder', () => ({ useVoiceRecorder: jest.fn() }))
 jest.mock('@hooks/useMp3Download', () => ({
   useMp3Download: () => ({ isDownloading: false, errorMessage: undefined, handleDownload: jest.fn() }),
 }))
 
-function makeRecorder(overrides: Partial<UseVoiceRecorderReturn>): UseVoiceRecorderReturn {
+function makeRecorder(overrides: Partial<ReturnType<typeof useVoiceRecorder>>): ReturnType<typeof useVoiceRecorder> {
   return {
-    state: 'idle' as RecorderState,
+    state: 'idle',
     seconds: 0,
     levels: [],
-    audioUrl: null,
+    audioUrl: undefined,
+    errorMessage: undefined,
     start: jest.fn(),
     handlePause: jest.fn(),
     handleResume: jest.fn(),
     handleStop: jest.fn(),
-    handleRestart: jest.fn(),
     handleDelete: jest.fn(),
     ...overrides,
-  } as UseVoiceRecorderReturn
+  }
 }
 
 describe('VoiceRecorder', () => {
@@ -65,10 +64,29 @@ describe('VoiceRecorder', () => {
   })
 
   it('should hide the player when there is no recorded audio', () => {
-    jest.mocked(useVoiceRecorder).mockReturnValue(makeRecorder({ state: 'reviewing', audioUrl: null }))
+    jest.mocked(useVoiceRecorder).mockReturnValue(makeRecorder({ state: 'reviewing', audioUrl: undefined }))
 
     render(<VoiceRecorder />)
 
     expect(screen.queryByTestId('recording-audio')).not.toBeInTheDocument()
+  })
+
+  it('should explain why recording could not start', () => {
+    jest.mocked(useVoiceRecorder).mockReturnValue(makeRecorder({ errorMessage: 'Microphone access is blocked.' }))
+
+    render(<VoiceRecorder />)
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Microphone access is blocked.')
+  })
+
+  it('should start a new recording from the record again button', async () => {
+    const recorder = makeRecorder({ state: 'reviewing', audioUrl: 'blob:recording' })
+    jest.mocked(useVoiceRecorder).mockReturnValue(recorder)
+    const user = userEvent.setup()
+    render(<VoiceRecorder />)
+
+    await user.click(screen.getByRole('button', { name: 'Record again' }))
+
+    expect(recorder.start).toHaveBeenCalledTimes(1)
   })
 })

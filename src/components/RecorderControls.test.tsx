@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { RecorderState } from 'react-voice-recorder-kit'
 import { RecorderControls } from '@components/RecorderControls'
+import type { RecorderState } from '@hooks/useVoiceRecorder'
 
 function makeHandlers() {
   return {
@@ -52,14 +52,54 @@ describe('RecorderControls', () => {
     expect(handlers.onStop).toHaveBeenCalledTimes(1)
   })
 
-  it.each<RecorderState>(['reviewing', 'playing'])('should offer record again and delete while %s', async state => {
+  it('should offer record again and delete while reviewing', async () => {
     const user = userEvent.setup()
-    const handlers = renderControls(state)
+    const handlers = renderControls('reviewing')
 
     await user.click(screen.getByRole('button', { name: 'Record again' }))
     await user.click(screen.getByRole('button', { name: 'Delete' }))
 
     expect(handlers.onRestart).toHaveBeenCalledTimes(1)
     expect(handlers.onDelete).toHaveBeenCalledTimes(1)
+  })
+
+  it('should not turn the focused Stop button into Delete', () => {
+    const handlers = makeHandlers()
+    const { rerender } = render(<RecorderControls state="recording" {...handlers} />)
+    screen.getByRole('button', { name: 'Stop' }).focus()
+
+    rerender(<RecorderControls state="reviewing" {...handlers} />)
+
+    expect(screen.getByRole('button', { name: 'Delete' })).not.toHaveFocus()
+  })
+
+  it.each<[RecorderState, RecorderState, string]>([
+    ['idle', 'recording', 'Pause'],
+    ['reviewing', 'idle', 'Record'],
+    ['reviewing', 'recording', 'Pause'],
+  ])('should move focus that was lost going from %s to %s onto %s', (from, to, name) => {
+    const handlers = makeHandlers()
+    const { rerender } = render(<RecorderControls state={from} {...handlers} />)
+
+    rerender(<RecorderControls state={to} {...handlers} />)
+
+    expect(screen.getByRole('button', { name })).toHaveFocus()
+  })
+
+  it('should not take focus on the first render or from another control', () => {
+    const handlers = makeHandlers()
+    const view = (state: RecorderState) => (
+      <>
+        <button type="button">Elsewhere</button>
+        <RecorderControls state={state} {...handlers} />
+      </>
+    )
+    const { rerender } = render(view('idle'))
+    expect(document.body).toHaveFocus()
+    screen.getByRole('button', { name: 'Elsewhere' }).focus()
+
+    rerender(view('recording'))
+
+    expect(screen.getByRole('button', { name: 'Elsewhere' })).toHaveFocus()
   })
 })

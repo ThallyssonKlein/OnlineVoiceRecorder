@@ -18,9 +18,9 @@ Tests use Jest + React Testing Library (`*.test.ts(x)` next to the source). Play
 
 ## Architecture
 
-Single-page Next.js 16 app using the App Router, with sources under `src/`. `src/app/page.tsx` composes the `useVoiceRecorder` hook from `react-voice-recorder-kit` with components (`@components`), the `useMp3Download` hook (`@hooks`), services (`@services`: MP3 encoding, file download, logger) and utils (`@utils`). Path aliases are defined in `tsconfig.json` and `jest.config.ts`.
+Single-page Next.js 16 app using the App Router, with sources under `src/`. `src/app/page.tsx` renders the `VoiceRecorder` component, which composes the `useVoiceRecorder` and `useMp3Download` hooks (`@hooks`) with components (`@components`), services (`@services`: microphone recording, MP3 encoding, file download, logger) and utils (`@utils`). Path aliases are defined in `tsconfig.json` and `jest.config.ts`.
 
-**State machine**: The recorder cycles through states — `idle → recording → paused → reviewing/playing` — controlled via the hook's returned handlers (`start`, `handlePause`, `handleResume`, `handleStop`, `handlePlay`, `handleRestart`, `handleDelete`). The UI renders different controls based on the current state.
+**State machine**: The recorder cycles through states — `idle → recording ⇄ paused → reviewing` — controlled via the hook's returned handlers (`start`, `handlePause`, `handleResume`, `handleStop`, `handleDelete`). The UI renders different controls based on the current state. One `MediaRecorder` lasts the whole recording, pauses included; separate recordings cannot be joined into one playable file.
 
 **Styling**: Tailwind CSS v4 via `@import "tailwindcss"` in `globals.css`. No config file — v4 uses zero-config CSS-first approach.
 

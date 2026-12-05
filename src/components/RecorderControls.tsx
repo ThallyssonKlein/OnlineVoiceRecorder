@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react'
-import type { RecorderState } from 'react-voice-recorder-kit'
+import type { ReactNode, Ref } from 'react'
 import { IconButton } from '@components/IconButton'
 import { MicrophoneIcon } from '@components/icons/MicrophoneIcon'
 import { PauseIcon } from '@components/icons/PauseIcon'
@@ -7,6 +6,8 @@ import { PlayIcon } from '@components/icons/PlayIcon'
 import { RepeatIcon } from '@components/icons/RepeatIcon'
 import { StopIcon } from '@components/icons/StopIcon'
 import { TrashIcon } from '@components/icons/TrashIcon'
+import { useRestoredFocus } from '@hooks/useRestoredFocus'
+import type { RecorderState } from '@hooks/useVoiceRecorder'
 
 interface RecorderControlsProps {
   state: RecorderState
@@ -20,11 +21,12 @@ interface RecorderControlsProps {
 
 export function RecorderControls(props: RecorderControlsProps) {
   const { state, onStart, onPause, onResume, onStop, onRestart, onDelete } = props
+  const rowRef = useRestoredFocus(state)
 
   if (state === 'idle') {
     return (
-      <ControlsRow>
-        <IconButton onClick={onStart} title="Record" variant="primary">
+      <ControlsRow ref={rowRef}>
+        <IconButton key="record" onClick={onStart} title="Record" variant="primary">
           <MicrophoneIcon />
         </IconButton>
       </ControlsRow>
@@ -33,9 +35,9 @@ export function RecorderControls(props: RecorderControlsProps) {
 
   if (state === 'recording' || state === 'paused') {
     return (
-      <ControlsRow>
+      <ControlsRow ref={rowRef}>
         <PauseResumeButton isRecording={state === 'recording'} onPause={onPause} onResume={onResume} />
-        <IconButton onClick={onStop} title="Stop" variant="primary">
+        <IconButton key="stop" onClick={onStop} title="Stop" variant="primary">
           <StopIcon />
         </IconButton>
       </ControlsRow>
@@ -43,19 +45,23 @@ export function RecorderControls(props: RecorderControlsProps) {
   }
 
   return (
-    <ControlsRow>
-      <IconButton onClick={onRestart} title="Record again">
+    <ControlsRow ref={rowRef}>
+      <IconButton key="restart" onClick={onRestart} title="Record again">
         <RepeatIcon />
       </IconButton>
-      <IconButton onClick={onDelete} title="Delete" variant="danger">
+      <IconButton key="delete" onClick={onDelete} title="Delete" variant="danger">
         <TrashIcon />
       </IconButton>
     </ControlsRow>
   )
 }
 
-function ControlsRow({ children }: { children: ReactNode }) {
-  return <div className="flex items-center gap-4 mt-2">{children}</div>
+function ControlsRow({ children, ref }: { children: ReactNode; ref: Ref<HTMLDivElement> }) {
+  return (
+    <div ref={ref} className="flex items-center gap-4 mt-2">
+      {children}
+    </div>
+  )
 }
 
 interface PauseResumeButtonProps {

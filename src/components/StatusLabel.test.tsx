@@ -1,13 +1,12 @@
 import { render, screen } from '@testing-library/react'
-import type { RecorderState } from 'react-voice-recorder-kit'
 import { StatusLabel } from '@components/StatusLabel'
+import type { RecorderState } from '@hooks/useVoiceRecorder'
 
 const EXPECTED_LABELS: Record<RecorderState, string> = {
   idle: 'Ready',
   recording: 'Recording…',
   paused: 'Paused',
   reviewing: 'Recording complete',
-  playing: 'Playing…',
 }
 
 describe('StatusLabel', () => {
