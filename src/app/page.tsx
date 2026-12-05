@@ -9,7 +9,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@constants/site'
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: { type: 'website', url: '/', siteName: SITE_NAME, title: SITE_TITLE, description: SITE_DESCRIPTION },
-  twitter: { card: 'summary', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION },
 }
 
 export default function Home() {

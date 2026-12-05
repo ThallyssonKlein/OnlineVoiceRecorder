@@ -17,6 +17,6 @@ describe('Home', () => {
   it('should declare the home page as canonical and describe it for link previews', () => {
     expect(metadata.alternates?.canonical).toBe('/')
     expect(metadata.openGraph).toMatchObject({ type: 'website', url: '/', siteName: 'Online Voice Recorder' })
-    expect(metadata.twitter).toMatchObject({ card: 'summary' })
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image' })
   })
 })
