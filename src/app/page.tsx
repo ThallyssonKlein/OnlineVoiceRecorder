@@ -26,7 +26,7 @@ export default function Home() {
   const hasRecording = Boolean(audioUrl) && (state === 'reviewing' || state === 'playing')
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white">
+    <div className="flex-1 flex items-center justify-center bg-white py-6">
       <div className="flex flex-col items-center gap-6 w-full max-w-sm px-6">
         <span className="text-4xl font-mono font-light text-gray-800 tabular-nums">{formatTime(seconds)}</span>
         <Waveform levels={levels} isActive={state === 'recording'} />
