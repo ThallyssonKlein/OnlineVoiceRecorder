@@ -14,9 +14,9 @@
     "@breezystack/lamejs": "^1.2.7",
     "@next/third-parties": "^16.2.6",
     "next": "16.4.6",
-    "playwright": "^1.60.0",
+    "playwright": "^1.65.2",
     "react": "19.3.1",
-    "react-dom": "19.2.4",
+    "react-dom": "19.3.1",
     "react-voice-recorder-kit": "^1.1.4"
   },
   "devDependencies": {
@@ -36,5 +36,11 @@
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
     "typescript": "^5"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.1",
+    "glob": "^14.0.6",
+    "minimatch@^9": "^11.0.8",
+    "minimatch@^10": "^11.0.8"
   }
 }
