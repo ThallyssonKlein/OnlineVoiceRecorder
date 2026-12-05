@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef } from 'react'
+import { PrivacyLink } from '@components/PrivacyLink'
 import type { AnalyticsConsentChoice } from '@services/analyticsConsentStorage'
 
 // Both choices share one style on purpose: rejecting must be as easy as accepting.
@@ -34,6 +35,7 @@ export function ConsentBanner({ shouldFocus, onChoose }: ConsentBannerProps) {
         We use Google Analytics to understand how this site is used. It sets cookies and sends usage data to Google only
         if you accept. Your recordings stay on your device.
       </p>
+      <PrivacyLink />
       <div className="flex gap-3">
         <button type="button" onClick={() => onChoose('denied')} className={CHOICE_CLASS_NAME}>
           Reject

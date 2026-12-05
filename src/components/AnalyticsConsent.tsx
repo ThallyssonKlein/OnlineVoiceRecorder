@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { ConsentBanner } from '@components/ConsentBanner'
+import { PrivacyLink } from '@components/PrivacyLink'
 import { useAnalyticsConsent } from '@hooks/useAnalyticsConsent'
 import type { AnalyticsConsentChoice } from '@services/analyticsConsentStorage'
 import { GA_MEASUREMENT_ID } from '@services/googleAnalytics'
@@ -28,14 +29,17 @@ export function AnalyticsConsent() {
       {isBannerOpen ? (
         <ConsentBanner shouldFocus={isReopened} onChoose={handleChoose} />
       ) : (
-        <button
-          type="button"
-          autoFocus={hasJustChosen}
-          onClick={() => setIsReopened(true)}
-          className="self-center mb-3 px-3 py-1 text-xs text-gray-600 underline hover:text-gray-900"
-        >
-          Cookie settings
-        </button>
+        <footer className="flex flex-wrap justify-center gap-2 pb-3">
+          <button
+            type="button"
+            autoFocus={hasJustChosen}
+            onClick={() => setIsReopened(true)}
+            className="px-3 py-1 text-xs text-gray-600 underline hover:text-gray-900"
+          >
+            Cookie settings
+          </button>
+          <PrivacyLink />
+        </footer>
       )}
     </>
   )

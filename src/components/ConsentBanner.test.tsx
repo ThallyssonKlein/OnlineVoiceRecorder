@@ -24,6 +24,12 @@ describe('ConsentBanner', () => {
     expect(screen.getByRole('button', { name: 'Accept' }).className).toBe(reject.className)
   })
 
+  it('should link to the privacy notice before a choice is made', () => {
+    render(<ConsentBanner shouldFocus={false} onChoose={jest.fn()} />)
+
+    expect(screen.getByRole('link', { name: 'Privacy notice (opens in a new tab)' })).toHaveAttribute('href', '/privacy')
+  })
+
   it('should take focus only when asked to', () => {
     render(<ConsentBanner shouldFocus onChoose={jest.fn()} />)
 
