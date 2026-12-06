@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, SITE_DOMAIN, SITE_NAME, SITE_URL } from '@constants/site'
+import { SITE_DESCRIPTION, SITE_DOMAIN, SITE_NAME, SITE_ORIGIN, SITE_URL } from '@constants/site'
 
 const WEB_APPLICATION_SCHEMA = {
   '@context': 'https://schema.org',
@@ -22,11 +22,20 @@ const WEBSITE_SCHEMA = {
   url: SITE_URL,
 }
 
+const ORGANIZATION_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_ORIGIN}/apple-icon.png`,
+}
+
 export function StructuredData() {
   return (
     <>
       <JsonLdScript schema={WEB_APPLICATION_SCHEMA} />
       <JsonLdScript schema={WEBSITE_SCHEMA} />
+      <JsonLdScript schema={ORGANIZATION_SCHEMA} />
     </>
   )
 }

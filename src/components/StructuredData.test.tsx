@@ -34,4 +34,16 @@ describe('StructuredData', () => {
       url: 'https://online-voice-recorder.app/',
     })
   })
+
+  it('should identify the organization behind the site by name, address and logo only', () => {
+    const [, , organization] = renderSchemas()
+
+    expect(organization).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Online Voice Recorder',
+      url: 'https://online-voice-recorder.app/',
+      logo: 'https://online-voice-recorder.app/apple-icon.png',
+    })
+  })
 })
