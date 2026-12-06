@@ -1,0 +1,12 @@
+# Online Voice Recorder
+
+> Free online voice recorder: record from your microphone in the browser and download an MP3. No sign-up, and your audio is not uploaded.
+
+How it works: press Record and allow access to your microphone, pause or stop when you are done, listen to the result, then download the recording as an MP3 file.
+
+Recording and MP3 conversion happen on your device. The recorder needs JavaScript and microphone access.
+
+## Pages
+
+- [Voice recorder](https://online-voice-recorder.app/): record audio in the browser and download it as an MP3.
+- [Privacy notice](https://online-voice-recorder.app/privacy): how recordings, hosting and optional analytics are handled, in English and Portuguese.
