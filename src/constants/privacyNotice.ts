@@ -21,7 +21,7 @@ export interface PrivacyNotice {
 export const PRIVACY_NOTICE_PATH = '/privacy'
 
 const CONTROLLER_NAME = 'Thallysson Klein Flor'
-const CONTACT_EMAIL = 'thallyssonklein@gmail.com'
+const CONTACT_EMAIL = 'thallyssonapps@gmail.com'
 const CONTACT_LINK: PrivacyLinkItem = { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }
 const GOOGLE_POLICY_URL = 'https://policies.google.com/privacy'
 const VERCEL_POLICY_URL = 'https://vercel.com/legal/privacy-policy'

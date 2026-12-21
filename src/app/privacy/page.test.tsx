@@ -11,8 +11,8 @@ describe('PrivacyPage', () => {
     const notice = within(screen.getByRole('article', { name: title }))
 
     expect(notice.getByText(/Thallysson Klein Flor/)).toBeInTheDocument()
-    const [contactLink] = notice.getAllByRole('link', { name: 'thallyssonklein@gmail.com' })
-    expect(contactLink).toHaveAttribute('href', 'mailto:thallyssonklein@gmail.com')
+    const [contactLink] = notice.getAllByRole('link', { name: 'thallyssonapps@gmail.com' })
+    expect(contactLink).toHaveAttribute('href', 'mailto:thallyssonapps@gmail.com')
     expect(notice.getByText(eventRetention)).toBeInTheDocument()
     expect(notice.getByText(userRetention)).toBeInTheDocument()
   })
