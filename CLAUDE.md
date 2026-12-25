@@ -16,6 +16,8 @@ npm test         # Run Jest unit tests (npm run test:coverage for coverage)
 
 Tests use Jest + React Testing Library (`*.test.ts(x)` next to the source). Playwright is installed but has no test files yet.
 
+After editing source or test files, always follow the `rule-verify-after-edit` skill before declaring the task done.
+
 ## Architecture
 
 Single-page Next.js 16 app using the App Router, with sources under `src/`. `src/app/page.tsx` renders the `VoiceRecorder` component, which composes the `useVoiceRecorder` and `useMp3Download` hooks (`@hooks`) with components (`@components`), services (`@services`: microphone recording, MP3 encoding, file download, logger) and utils (`@utils`). Path aliases are defined in `tsconfig.json` and `jest.config.ts`.
