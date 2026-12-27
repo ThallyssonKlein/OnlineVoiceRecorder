@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
-    "@next/third-parties": "^16.5.2",
-    "next": "16.5.2",
-    "playwright": "^1.66.0",
+    "@next/third-parties": "^16.5.3",
+    "next": "16.5.3",
+    "playwright": "^1.66.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -30,7 +30,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.5.2",
+    "eslint-config-next": "16.5.3",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "tailwindcss": "^4",
